@@ -37,14 +37,16 @@ fallbacks are minimal.
 | Collapse         | `collapse collapse-arrow`      | DaisyUI           |
 | Carousel         | `carousel rounded-box`/`carousel-item` (+ `q-carousel-*` controls) | DaisyUI + custom |
 | Modal            | `modal`/`modal-box` (native `<dialog>`) | DaisyUI + Browser API |
-| Drawer           | `q-drawer`/`q-drawer-*` (native `<dialog>`, DaisyUI `drawer` is checkbox-based) | custom |
+| Drawer           | `q-drawer`/`q-drawer-{start,end,top,bottom,fullscreen,sheet,translucent,instant}` + `q-drawer-header/title/body/footer` (native `<dialog>`; Bootstrap 6 structure, DaisyUI tokens). DaisyUI `drawer` is a checkbox grid and already owns `.drawer`/`.drawer-content`, so the prefix is mandatory | Bootstrap 6 + DaisyUI |
 | Popover          | native Popover API + Anchor Positioning (`@supports`); `q-popover` | Browser API + custom |
 | Tooltip          | native Popover API (`popover=hint`); `q-tooltip` | Browser API + custom |
 | Toast            | native Popover API (`popover=manual`); `q-toast` | Browser API + custom |
 | Combobox         | `q-combobox-*` (DaisyUI has none) | custom          |
 
 ### Browser APIs in use
-- `<dialog>` top layer: Modal, Drawer
+- `<dialog>` top layer: Modal, Drawer (`showModal()` / `show()`)
+- `allow-discrete` + `@starting-style`: Drawer open/close slide
+- `:has()` scroll lock: `html:has(dialog.q-lock-scroll[open])` (Modal + Drawer, no JS)
 - Popover API: Popover, Tooltip, Toast (with `q-no-popover-api` data-attr fallback)
 - CSS Anchor Positioning: Popover/Tooltip positioning (`@supports (anchor-name: ...)`)
 - `field-sizing: content`: Textarea autosize (grid `::after` wrapper fallback)
