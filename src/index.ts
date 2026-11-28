@@ -26,7 +26,12 @@ export { Modal } from './components/Modal';
 export type { ModalProps } from './components/Modal';
 
 export { Drawer } from './components/Drawer';
-export type { DrawerProps, DrawerPosition } from './components/Drawer';
+export type {
+  DrawerProps,
+  DrawerPosition,
+  DrawerVariant,
+  DrawerSize,
+} from './components/Drawer';
 
 export { Popover } from './components/Popover';
 export type { PopoverProps } from './components/Popover';
